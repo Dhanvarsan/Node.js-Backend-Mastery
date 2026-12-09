@@ -25,6 +25,12 @@ Interactive **45-day** frontend learning platform for experienced React/Vue/Type
 4. **Production Concepts** (Days 26–35)
 5. **Final Project: HR Management System** (Days 36–45)
 
+## Live site
+
+GitHub Pages: [https://dhanvarsan.github.io/Node.js-Backend-Mastery/](https://dhanvarsan.github.io/Node.js-Backend-Mastery/)
+
+Pushes to `main` deploy automatically via GitHub Actions.
+
 ## Run locally
 
 ```bash
@@ -35,8 +41,9 @@ npm run dev
 Open [http://localhost:5173](http://localhost:5173).
 
 ```bash
-npm run build    # type-check + production bundle
-npm run preview  # serve the built app
+npm run build         # type-check + production bundle (local base /)
+npm run build:pages   # production bundle for GitHub Pages base path
+npm run preview       # serve the built app
 ```
 
 ## Notes
