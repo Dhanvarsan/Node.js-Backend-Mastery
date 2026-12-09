@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Semantic tokens (see ARCHITECTURE.md → Visual system). Dark is the default. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101417;
+  --panel: #181e22;
+  --raised: #20292e;
+  --border: #37444b;
+  --text: #edf2f4;
+  --muted: #a7b3ba;
+  --accent: #60d4c3;
+  --on-accent: #092522;
+  --success: #82ce96;
+  --warning: #edbe75;
+  --danger: #f39494;
+  --code-bg: #0c1012;
+  --focus: #8de5d9;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8f8;
+  --panel: #ffffff;
+  --raised: #edf2f2;
+  --border: #c9d3d5;
+  --text: #19262a;
+  --muted: #4c6066;
+  --accent: #106b61;
+  --on-accent: #ffffff;
+  --success: #25643a;
+  --warning: #815008;
+  --danger: #a63232;
+  --code-bg: #eef3f3;
+  --focus: #086c69;
+}
+
+:root {
+  --font-ui: system-ui, sans-serif;
+  --font-code: ui-monospace, Consolas, monospace;
+  --space: 0.25rem;
+  --radius: 0.5rem;
+  --reading-width: 72ch;
+  --sidebar-width: 16rem;
+  --rail-width: 4rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-code: var(--code-bg);
+  --color-focus: var(--focus);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s, border-color 0.12s;
+  }
+  .btn:hover {
+    background: var(--raised);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn-icon {
+    padding: 0;
+    width: 2.25rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .prose-lesson {
+    max-width: var(--reading-width);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
