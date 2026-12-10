@@ -32,10 +32,64 @@ export interface CodeExample {
   expectedOutput: string; // May describe an observable result for commands with no stdout.
 }
 
+export type DiagramTone = 'default' | 'accent' | 'success' | 'warning' | 'muted';
+
+export interface DiagramStep {
+  label: string;
+  detail?: string;
+  tone?: DiagramTone;
+}
+
+export interface LessonDiagramBase {
+  title: string;
+  caption: string;
+}
+
+/** Numbered left-to-right (or stacked on small screens) process. */
+export interface FlowDiagram extends LessonDiagramBase {
+  kind: 'flow';
+  steps: readonly DiagramStep[];
+}
+
+/** Stacked architecture, top layer first. */
+export interface LayersDiagram extends LessonDiagramBase {
+  kind: 'layers';
+  layers: readonly DiagramStep[];
+}
+
+/** Two-column contrast. */
+export interface CompareDiagram extends LessonDiagramBase {
+  kind: 'compare';
+  left: { title: string; items: readonly string[] };
+  right: { title: string; items: readonly string[] };
+}
+
+/** Actors across the top; messages in time order. */
+export interface SequenceDiagram extends LessonDiagramBase {
+  kind: 'sequence';
+  actors: readonly string[];
+  messages: readonly { from: string; to: string; label: string }[];
+}
+
+/** Named boxes plus labeled relationships. */
+export interface GraphDiagram extends LessonDiagramBase {
+  kind: 'graph';
+  nodes: readonly { id: string; label: string; detail?: string; tone?: DiagramTone }[];
+  edges: readonly { from: string; to: string; label: string }[];
+}
+
+export type LessonDiagram =
+  | FlowDiagram
+  | LayersDiagram
+  | CompareDiagram
+  | SequenceDiagram
+  | GraphDiagram;
+
 export type SectionBlock =
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; items: readonly string[] }
-  | { kind: 'code'; example: CodeExample };
+  | { kind: 'code'; example: CodeExample }
+  | { kind: 'diagram'; diagram: LessonDiagram };
 
 export interface Section {
   id: string; // unique anchor within a lesson

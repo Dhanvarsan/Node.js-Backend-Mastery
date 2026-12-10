@@ -1,5 +1,6 @@
 import type { Section } from '../../types';
 import { CodeBlock } from './CodeBlock';
+import { Diagram } from './Diagram';
 
 export function SectionRenderer({ section }: { section: Section }) {
   return (
@@ -26,6 +27,8 @@ export function SectionRenderer({ section }: { section: Section }) {
               );
             case 'code':
               return <CodeBlock key={i} example={block.example} />;
+            case 'diagram':
+              return <Diagram key={i} diagram={block.diagram} />;
           }
         })}
       </div>

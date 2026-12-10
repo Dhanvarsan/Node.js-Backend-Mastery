@@ -66,7 +66,7 @@ import type {
 
 - `Module` owns its stable `id`, title, sidebar label, description and inclusive day range. Membership is on `Lesson.moduleId`, not a second list of IDs.
 - `Lesson` extends `LessonMeta` (ID, day, module ID, slug, title, minutes, difficulty) and `LessonContent` (objectives, sections, exercises, common mistakes, interview questions). `contentStatus` distinguishes an outline from a published lesson.
-- `Section` is a titled, anchored sequence of `SectionBlock`s: `paragraph`, `list`, or `code`. A code block embeds a `CodeExample` with title, language, code and expected output. Interleave explanation and examples in teaching order.
+- `Section` is a titled, anchored sequence of `SectionBlock`s: `paragraph`, `list`, `code`, or `diagram`. A code block embeds a `CodeExample` with title, language, code and expected output. A diagram block is structured data (`flow`, `layers`, `compare`, `sequence`, or `graph`) rendered by `Diagram`. Each published section gets one diagram, prepended from `src/data/curriculum/diagrams/` when the catalogue is joined. Interleave explanation and examples in teaching order.
 - `Exercise` holds an ID, prompt and initially hidden solution (explanation plus optional worked example). Common mistakes pair a mistake with its correction.
 - `InterviewQuestion` holds a global ID, one topic, a question and an answer. Interview prep groups these same objects by topic and links back to their owning lesson. Support Node runtime, HTTP/APIs, Express/NestJS, SQL/data, production and system design.
 - `Quiz` has an ID, owning module, title, version and ordered `QuizQuestion`s. Each question has a prompt, uniquely identified choices, exactly one correct choice ID and an explanation.

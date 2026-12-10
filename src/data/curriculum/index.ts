@@ -49,6 +49,7 @@ import { content as day43 } from './final-project/day-43';
 import { content as day44 } from './final-project/day-44';
 import { content as day45 } from './final-project/day-45';
 import { quiz as finalProjectQuiz } from './final-project/quiz';
+import { getSectionDiagram } from './diagrams';
 
 export const modules: readonly Module[] = [
   {
@@ -194,10 +195,21 @@ const lessonBodies: Partial<Record<LessonId, LessonContent>> = {
   'day-45': day45,
 };
 
+function withSectionDiagrams(lessonId: LessonId, body: LessonContent): LessonContent {
+  return {
+    ...body,
+    sections: body.sections.map((section) => {
+      const diagram = getSectionDiagram(lessonId, section.id);
+      if (!diagram || section.blocks.some((block) => block.kind === 'diagram')) return section;
+      return { ...section, blocks: [{ kind: 'diagram', diagram }, ...section.blocks] };
+    }),
+  };
+}
+
 /** Public catalogue: manifest rows joined with their body; outline when no body exists. */
 export const lessons: readonly Lesson[] = lessonManifest.map((row) => {
   const body = lessonBodies[row.id];
-  return body ? { ...row, ...body, contentStatus: 'published' as const } : row;
+  return body ? { ...row, ...withSectionDiagrams(row.id, body), contentStatus: 'published' as const } : row;
 });
 
 /** Authored quizzes by module. Modules without one get an empty (planned, never scored) quiz. */
